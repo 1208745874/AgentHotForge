@@ -1,0 +1,25 @@
+export interface Anime{
+    id: number,
+    name_cn: string,
+    created_at: string
+}
+
+export interface Teasing {
+  id: number;
+  content: string;
+  anime_id: number;
+}
+
+export interface Video {
+  aid: number;
+  bvid: string;
+  title: string;
+  anime_id: number;
+}
+
+
+export interface Comment {
+  id: number;
+  content: string;
+  video_aid: number;
+}
