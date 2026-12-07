@@ -2,6 +2,7 @@
 import axios from 'axios';
 import { HttpsProxyAgent } from 'https-proxy-agent';
 
+
 const proxyUrl = process.env.PROXY_URL;
 const proxyAgent = proxyUrl ? new HttpsProxyAgent(proxyUrl) : undefined;
 
@@ -15,6 +16,7 @@ export const proxyHttp = axios.create({
     }
 });
 
+
 //bilibili
 export const normalHttp = axios.create({
   timeout: 10000,
@@ -24,7 +26,12 @@ export const normalHttp = axios.create({
   }
 });
 
-//延时函数工具
-export function sleep(ms: number) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
+//知乎
+export const zhihuHttp = axios.create({
+  timeout: 10000,
+  headers: {
+        'Authorization': `Bearer ${process.env.ZHIHU_ACCESS_SECRET}`,
+        'X-Request-Timestamp': Math.floor(Date.now() / 1000),
+        'Content-Type': 'application/json',
+  }
+})

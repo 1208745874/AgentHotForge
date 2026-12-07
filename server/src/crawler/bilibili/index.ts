@@ -4,7 +4,7 @@ import{getAllAnimes}from '../../database/play_anime.js'
 import {getVideos, getComments} from './api.js'
 import {createVideo} from '../../database/play_video.js'
 import {createComment} from '../../database/play_comment.js'
-import{sleep} from '../common/http.js'
+import{sleep} from '../tools/index.js'
 
 export async function crawlBilibili(){
     //查数据

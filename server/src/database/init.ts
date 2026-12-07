@@ -1,6 +1,6 @@
 import db from './index.js'
-import fs from 'node:fs'
 import path from 'node:path'
+import fs from 'node:fs'
 
 export function initDatabase() {
     const sqlPath = path.join(process.cwd(), 'migrations', '001_material.sql')

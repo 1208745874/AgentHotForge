@@ -3,7 +3,7 @@ import db from '../../database/index.js'
 import {getAnimes, getTeasings} from './api.js'
 import {createAnime} from '../../database/play_anime.js'
 import {createTeasing} from '../../database/play_teasing.js'
-import{sleep} from '../common/http.js'
+import{sleep} from '../tools/index.js'
 
 export async function crawlBangumi(){
     //拿数据
