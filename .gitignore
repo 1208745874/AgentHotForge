@@ -5,3 +5,4 @@ server/data
 *.db-shm
 node_modules/
 .env
+!.env.example

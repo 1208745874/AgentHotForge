@@ -25,7 +25,7 @@ export async function getAnimes(): Promise<Anime[]> {
             }
         })
     }catch(error){
-        console.log('Bangumi番剧爬取失败:', error)
+        console.error('Bangumi番剧爬取失败:', error)
         return []
     }
 }

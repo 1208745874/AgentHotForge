@@ -41,7 +41,7 @@ export async function getArticles(name_cn:string, anime_id: number): Promise<Art
         
 
     }catch(error){
-        console.log('知乎文章爬取失败:', error)
+        console.error('知乎文章爬取失败:', error)
         return []
     }finally{
         await context.close()

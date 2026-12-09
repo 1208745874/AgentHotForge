@@ -47,7 +47,7 @@ export async function getVideos(name_cn:string, anime_id:number): Promise<Video[
 
         return returnVideos
     }catch(error){
-        console.log('B站视频爬取失败:', error)
+        console.error('B站视频爬取失败:', error)
         return []
     }
 }
@@ -94,7 +94,7 @@ export async function getComments(video_aid:number): Promise<Comment[]>{
             }
         })
     }catch(error){
-        console.log('B站评论爬取失败:', error)
+        console.error('B站评论爬取失败:', error)
         return []
     }
 }
