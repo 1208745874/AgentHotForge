@@ -11,50 +11,39 @@ import { getArticlesByAnimeId } from "../database/play_ariticle.js";
 
 //提取话题
 export const getTrendingTopics = tool(
-  async ():Promise<ToolResult> => {
+  async (): Promise<ToolResult> => {
     try {
-      //取最近的番剧作为话题库
       const animeList = getAllAnimes()
-
-      //遍历组装每个番剧的素材
       const topics = animeList.map((anime) => {
-        
         const teasings = getTeasingsByAnimeId(anime.id)
-         
         const articles = getArticlesByAnimeId(anime.id)
 
-        //组装字符串
+        const articleTitles = articles.map(a => a.title)
+        
+        // 全量拼接文章内容与吐槽
         const contextMaterial = [
-          teasings.length > 0 
-            ? `【Bangumi吐槽】: ${teasings.map(t => t.content).join(" | ")}` 
-            : "",
+          teasings.length > 0 ? `【Bangumi吐槽】: ${teasings.map(t => t.content).join(" | ")}` : "",
           articles.length > 0 
-            ? `【知乎文章】: ${articles.map(a => a.content).join(" | ")}` 
+            ? articles.map(a => `【文章标题】: ${a.title}\n【文章内容】: ${a.content}`).join("\n\n") 
             : "",
-        ].filter(Boolean).join("\n"); //过滤掉空字符串并用换行拼接
+        ].filter(Boolean).join("\n");
 
         return {
           topic: anime.name_cn,
-          anime_id: anime.id,
+          anime_created_at: anime.created_at,
+          article_titles: articleTitles, // 结构化的标题数组，备用
           context_material: contextMaterial || "暂无相关素材"
         };
       })
       
-      return { 
-        success: true, 
-        data: topics 
-      };
+      return { success: true, data: topics };
     } catch (e) {
-      console.error("提取热门话题失败:", e);
-      return { 
-        success: false, 
-        error: String(e) };
+      return { success: false, error: String(e) };
     }
   },
-
   {
     name: "get_trending_topics",
-    description: "获取当前热门的番剧话题，包含番剧名称及网友的真实吐槽、知乎文章",
+    description: "获取热门的番剧话题，包含番剧名称、爬取时间、吐槽、知乎文章标题及全文内容",
   }
 );
 

@@ -1,9 +1,11 @@
+// types/agent.ts
 import { Annotation } from "@langchain/langgraph";
+import { type SourceMaterial } from "./record.js"; // 复用溯源结构
 
 export interface BrainstormItem {
-  agent: string; 
-  thought: string; 
-  timestamp: string; 
+  agent: string;
+  thought: string;
+  timestamp: string;
 }
 
 export interface DraftVersion {
@@ -12,34 +14,49 @@ export interface DraftVersion {
   score: number;
 }
 
-
-//定义给StateGraph用的状态
 export const AgentState = Annotation.Root({
-  // 1. 洞察报告
+  // --- 基础元数据 ---
+  runId: Annotation<string>({
+    reducer: (_, y) => y,
+    default: () => "",
+  }),
+  createdAt: Annotation<string>({
+    reducer: (_, y) => y,
+    default: () => new Date().toISOString(),
+  }),
+
+  // --- 溯源与策划核心字段 ---
+  // 注意：这里用 JSON 字符串存储，方便直接落库；提取时手动 JSON.stringify
+  sourceMaterials: Annotation<string>({
+    reducer: (_, y) => y,
+    default: () => "[]", 
+  }),
+  topic: Annotation<string>({
+    reducer: (_, y) => y,
+    default: () => "",
+  }),
+  format: Annotation<string>({
+    reducer: (_, y) => y,
+    default: () => "",
+  }),
+
+  // --- Agent 产出字段 ---
   insightReport: Annotation<string>({
     reducer: (_, y) => y,
     default: () => "",
   }),
-
-  // 2. 策划案
   plan: Annotation<string>({
     reducer: (_, y) => y,
     default: () => "",
   }),
-
-  // 3. 创作迭代记录 (用 concat 追加)
   draftHistory: Annotation<DraftVersion[]>({
-    reducer: (x, y) => x.concat(y), 
+    reducer: (x, y) => x.concat(y),
     default: () => [],
   }),
-
-  // 4. 最终终稿
   finalContent: Annotation<string>({
     reducer: (_, y) => y,
     default: () => "",
   }),
-
-  // 5. 脑暴黑板 (用 concat 追加)
   brainstormBoard: Annotation<BrainstormItem[]>({
     reducer: (x, y) => x.concat(y),
     default: () => [],

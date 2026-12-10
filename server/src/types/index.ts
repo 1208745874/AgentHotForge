@@ -33,3 +33,4 @@ export interface Article {
   content: string;
   anime_id: number;
 }
+

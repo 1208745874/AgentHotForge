@@ -10,7 +10,8 @@ async function testGraph() {
 
   try {
     // 1. 触发整个流水线（带 90 秒超时控制）
-    const finalState = await runCreationFlow();
+    const runId = Date.now().toString()
+    const finalState = await runCreationFlow(runId);
 
     const endTime = Date.now();
     const duration = ((endTime - startTime) / 1000).toFixed(2);
