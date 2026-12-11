@@ -6,15 +6,36 @@ export function saveLogs(runId: string, agentName: string, result: any) {
   for (const msg of result.messages) {
     if (msg.getType() === "ai") {
       const aiMsg = msg as any;
-      createAgentLog({
-        run_id: runId, agent_name: agentName, role: "ai",
-        content: aiMsg.content as string || "",
-        tool_name: aiMsg.tool_calls?.[0]?.name || null,
-        created_at: new Date().toISOString()
-      });
+      
+      // 🌟 如果 AI 决定调用工具
+      if (aiMsg.tool_calls && aiMsg.tool_calls.length > 0) {
+        // 遍历所有的工具调用（可能有多个）
+        for (const toolCall of aiMsg.tool_calls) {
+          createAgentLog({
+            run_id: runId,
+            agent_name: agentName,
+            role: "ai",
+            content: aiMsg.content as string || `决定调用工具 ${toolCall.name}`, // 如果没文本，给个默认话术
+            tool_name: toolCall.name,
+            created_at: new Date().toISOString()
+          });
+        }
+      } else {
+        // 🌟 如果 AI 只是普通说话（比如输出洞察报告、打分）
+        createAgentLog({
+          run_id: runId,
+          agent_name: agentName,
+          role: "ai",
+          content: aiMsg.content as string,
+          created_at: new Date().toISOString()
+        });
+      }
     } else if (msg.getType() === "tool") {
+      // 工具返回结果（保持不变）
       createAgentLog({
-        run_id: runId, agent_name: agentName, role: "tool",
+        run_id: runId,
+        agent_name: agentName,
+        role: "tool",
         content: msg.content as string,
         created_at: new Date().toISOString()
       });
