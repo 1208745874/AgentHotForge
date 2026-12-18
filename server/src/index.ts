@@ -1,15 +1,9 @@
-import express from 'express'
-import {initDatabase} from './database/init.js'
-
-const app = express()
-
-try{
-    initDatabase()
-}catch(error){
-    console.error('启动失败:', error)
-    process.exit(1)
-}
+import 'dotenv/config'
+import app from './app.js'
 
 
+const PORT = process.env.PORT
 
-app.listen(3000, () => console.log('http://127.0.0.1:3000'))
+app.listen(PORT, ()=>{
+    console.log(`\n服务已启动:http://localhost:${PORT}`)
+})

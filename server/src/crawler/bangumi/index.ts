@@ -21,7 +21,7 @@ export async function crawlBangumi(){
     //写入数据库
     const saveData = db.transaction(()=>{
         for(const {anime, teasings} of results){
-            createAnime(anime.id, anime.name_cn, anime.created_at)
+            createAnime(anime.id, anime.name_cn, anime.created_at, anime.score)
             for(const teasing of teasings){
                 createTeasing(teasing.id, teasing.content, anime.id)
             }

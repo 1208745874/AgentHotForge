@@ -2,7 +2,8 @@
 CREATE TABLE IF NOT EXISTS anime(
     id INTEGER NOT NULL PRIMARY KEY,
     name_cn TEXT NOT NULL,
-    created_at TEXT NOT NULL
+    created_at TEXT NOT NULL,
+    score REAL NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS teasing(
@@ -30,5 +31,6 @@ CREATE TABLE IF NOT EXISTS article(
     id INTEGER PRIMARY KEY,
     title TEXT NOT NULL,
     content TEXT NOT NULL,
-    anime_id INTEGER NOT NULL REFERENCES anime(id) ON DELETE CASCADE
+    anime_id INTEGER NOT NULL REFERENCES anime(id) ON DELETE CASCADE,
+    comment_count INTEGER NOT NULL
 );

@@ -2,13 +2,13 @@ import db from './index.js';
 import {type Article} from '../types/index.js';
 
 //增
-export function createArticle(id: number, title: string, content: string, anime_id: number){
+export function createArticle(id: number, title: string, content: string, anime_id: number, comment_count:number){
   const stmt = db.prepare(`
-    INSERT OR REPLACE INTO article (id, title, content, anime_id) 
-    VALUES (?, ?, ?, ?)
+    INSERT OR REPLACE INTO article (id, title, content, anime_id, comment_count) 
+    VALUES (?, ?, ?, ?, ?)
   `)
     
-  stmt.run(id, title, content, anime_id)
+  stmt.run(id, title, content, anime_id, comment_count)
 
 }
 

@@ -22,7 +22,7 @@ export async function crawlZhihu(){
     //写入数据库
     const saveData = db.transaction(()=>{
         for(const article of allArticles){
-            createArticle(article.id, article.title, article.content, article.anime_id)
+            createArticle(article.id, article.title, article.content, article.anime_id, article.comment_count)
         }
     })
 

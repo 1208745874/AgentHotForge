@@ -21,7 +21,8 @@ export async function getAnimes(): Promise<Anime[]> {
             return{
                 id: s.id,
                 name_cn: s.nameCN,
-                created_at: time
+                created_at: time,
+                score: s.rating.score
             }
         })
     }catch(error){

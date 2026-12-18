@@ -2,7 +2,8 @@
 export interface Anime{
     id: number,
     name_cn: string,
-    created_at: string
+    created_at: string,
+    score:number
 }
 
 export interface Teasing {
@@ -32,5 +33,6 @@ export interface Article {
   title: string;
   content: string;
   anime_id: number;
+  comment_count: number;
 }
 

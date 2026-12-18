@@ -1,6 +1,5 @@
 // types/agent.ts
 import { Annotation } from "@langchain/langgraph";
-import { type SourceMaterial } from "./record.js"; // 复用溯源结构
 
 export interface BrainstormItem {
   agent: string;

@@ -1,13 +1,10 @@
 import 'dotenv/config'
-import { initDatabase } from './database/init.js';
 import { crawlBangumi } from './crawler/bangumi/index.js';
 import { crawlBilibili } from './crawler/bilibili/index.js';
 import { crawlZhihu } from './crawler/zhihu/index.js';
 import db from './database/index.js'
 
 
-
-initDatabase(); 
 
 db.prepare('DELETE FROM anime').run();
 console.log('已清除所有旧数据')

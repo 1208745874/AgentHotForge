@@ -5,9 +5,8 @@ import db from './database/index.js'
 
 // initDatabase(); 
 
-db.prepare('DELETE FROM creative_runs where id=1796907508395').run();
-db.prepare('DELETE FROM agent_logs where run_id=1796907508395').run();
-db.prepare('DELETE FROM sqlite_sequence where seq=18').run();
+db.prepare('DROP TABLE anime').run();
+db.prepare('DROP TABLE article').run();
 console.log('已改名')
 
 

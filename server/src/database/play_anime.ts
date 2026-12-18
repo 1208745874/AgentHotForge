@@ -2,12 +2,12 @@ import db from './index.js'
 import { type Anime } from '../types/index.js'
 
 //增
-export function createAnime(id: number, name_cn: string, created_at: string){
+export function createAnime(id: number, name_cn: string, created_at: string, score:number){
     const stmt = db.prepare(
-        'INSERT INTO anime (id, name_cn, created_at) VALUES (?, ?, ?)'
+        'INSERT INTO anime (id, name_cn, created_at, score) VALUES (?, ?, ?, ?)'
     )
 
-    stmt.run(id, name_cn, created_at)
+    stmt.run(id, name_cn, created_at, score)
 }
 
 //删

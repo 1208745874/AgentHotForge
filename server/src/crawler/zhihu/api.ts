@@ -33,7 +33,8 @@ export async function getArticles(name_cn:string, anime_id: number): Promise<Art
                 id: item.ContentID,
                 title: item.Title,
                 content: content,
-                anime_id: anime_id
+                anime_id: anime_id,
+                comment_count: item.CommentCount
             })
         }
 
