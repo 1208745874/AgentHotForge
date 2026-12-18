@@ -8,7 +8,7 @@ export async function initBrowser(): Promise<{ context: BrowserContext, page: Pa
   if (!browser || !browser.isConnected()) {
     browser = await chromium.launch({ 
       headless: true, 
-      executablePath: "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      executablePath: process.env.CHROME_PATH,
       args: [
         '--disable-blink-features=AutomationControlled',
         '--no-sandbox',

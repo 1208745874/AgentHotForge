@@ -1,8 +1,8 @@
 import 'dotenv/config'
-import { crawlBangumi } from './crawler/bangumi/index.js';
-import { crawlBilibili } from './crawler/bilibili/index.js';
-import { crawlZhihu } from './crawler/zhihu/index.js';
-import db from './database/index.js'
+import { crawlBangumi } from '../crawler/bangumi/index.js';
+import { crawlBilibili } from '../crawler/bilibili/index.js';
+import { crawlZhihu } from '../crawler/zhihu/index.js';
+import db from '../database/index.js'
 
 
 

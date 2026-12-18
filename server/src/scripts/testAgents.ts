@@ -1,7 +1,7 @@
 import 'dotenv/config'
-import { insightAgent } from "./agents/insight.agent.js";
-import { planAgent } from "./agents/plan.agent.js"; // 注意修改为你的实际路径
-import { creationAgent } from "./agents/creation.agent.js"; // 注意修改为你的实际路径
+import { insightAgent } from "../agents/insight.agent.js";
+import { planAgent } from "../agents/plan.agent.js"; // 注意修改为你的实际路径
+import { creationAgent } from "../agents/creation.agent.js"; // 注意修改为你的实际路径
 
 async function runAgentPipeline() {
   console.log("\n\n================================================================");

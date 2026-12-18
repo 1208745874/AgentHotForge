@@ -1,6 +1,6 @@
 import 'dotenv/config'
-import { initDatabase } from './database/init.js';
-import db from './database/index.js'
+import { initDatabase } from '../database/init.js';
+import db from '../database/index.js'
 
 
 // initDatabase(); 

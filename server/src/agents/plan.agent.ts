@@ -26,6 +26,8 @@ const systemPrompt = `你是一个资深的二次元内容创意总监，拥有�
 - **创意阐述**：XXX（详细说明为什么选这个角度？主打什么情绪？是搞笑、扎心还是悬念？）
 - **内容大纲**：XXX（简述这个脚本/文案的大致结构，比如：开头怎么吸引人，中间怎么展开，结尾怎么升华）
 `;
+
+
 export const planAgent = createAgent({
   model: model,
   tools: [generateAngle, matchFormat],

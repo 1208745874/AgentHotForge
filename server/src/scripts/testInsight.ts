@@ -1,5 +1,5 @@
 import 'dotenv/config'
-import { insightAgent } from "./agents/insight.agent.js";
+import { insightAgent } from "../agents/insight.agent.js";
 
 async function runTest() {
   console.log("🚀 启动洞察 Agent 测试...\n");
